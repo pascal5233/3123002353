@@ -63,7 +63,7 @@ private:
 };
 class FileWriter {
 public:
-    static void writeFile(const char* filePath, const double ans) {
+    static void writeFile(const char* filePath, const double ans) {//文件写入
         std::string path = filePath;
         try {
             fs::create_directories(fs::path(path).parent_path());
@@ -86,7 +86,9 @@ class solution {
 public:
     static int getlcs(std::wstring s1, std::wstring s2)//计算两字符串最长公共子序列长度
     {
-		if (s1.size() < s2.size())std::swap(s1, s2);//保证s1是较长的字符串
+		if (s1.size() < s2.size()) {
+		    return solution::getlcs(s2,s1);//保证s1是较长的字符串
+           }
         std::vector<int>first(s2.size()+1,0);
         std::vector<int>last(s2.size() + 1, 0);
         for (int i = 1; i <= s1.length(); i++)
@@ -121,6 +123,7 @@ int main(int argc, char* argv[]) {
     double ans = (double)Lcs / double(orig_file.length()) * 100;//计算重复率
     std::wcout << std::fixed;//输出格式确定
     FileWriter::writeFile(argv[3], ans);//写入文件
-	std::wcout << std::setprecision(2) << ans << "%" << std::endl;
+	std::wcout <<L"重复率为：" <<std::setprecision(2) << ans << "%" << std::endl;
+    std::wcout<<L"已将结果写入指定文件"<<std::endl;
     return 0;
 }
