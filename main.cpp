@@ -63,6 +63,25 @@ private:
         return L"编码转换失败";
     }
 };
+class solution {
+    public:
+        static int getlca(std::wstring s1,std::wstring s2)
+        {
+            std::vector<std::vector<int>> dp(s1.length()+1, std::vector<int>(s2.length()+1, 0));
+            for(int i=1;i<=s1.length();i++)
+                for(int j=1;j<=s2.length();j++)
+               {
+                   if(s1[i-1]==s2[j-1]){
+                      dp[i][j]=dp[i-1][j-1]+1;
+                    }
+                   else if(dp[i-1][j] > dp[i][j-1])
+                       dp[i][j] = dp[i-1][j];
+                   else
+                       dp[i][j] = dp[i][j-1];
+               }
+            return dp[s1.length()][s2.length()];
+        }
+};
 int main(int argc, char* argv[]) {
     wstringset
     std::wstring pp=L"广东";//ceshi
@@ -75,6 +94,7 @@ int main(int argc, char* argv[]) {
     if (orig_file.length()==0||plag_file.length()==0) {
         return -1;
     }
-    std::wcout<<orig_file<<std::endl<<plag_file<<std::endl;
+    int Lcs=solution::getlca(orig_file,plag_file);
+    std::wcout << Lcs << std::endl;
     return 0;
 }
