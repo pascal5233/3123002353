@@ -14,6 +14,7 @@
 #include <windows.h>
 #include<bits/stdc++.h>
 #define wstringset setlocale(LC_ALL, "zh-CN.UTF-8"),_setmode(_fileno(stdout), _O_U16TEXT),_setmode(_fileno(stderr), _O_U16TEXT);
+namespace fs=std::filesystem;
 class ChineseFileReader {
 public:
     static std::wstring readChineseFile(const char* filePath) {
@@ -63,6 +64,26 @@ private:
         return L"编码转换失败";
     }
 };
+class FileWriter {
+    public:
+    static void writeFile(const char* filePath,const double ans) {
+        std::string path = filePath;
+        try {
+            fs::create_directories(fs::path(path).parent_path());
+            std::ofstream outFile(path);
+            if (!outFile.is_open()) {
+                std::cout << "文件打开失败！" << std::endl;
+                return;
+            }
+            outFile<<std::setprecision(2)<<ans<<"%"<<std::endl;
+            outFile << std::defaultfloat;  // 恢复默认
+            outFile.close();
+
+        } catch (const std::exception& ex) {
+            std::cout << "错误: " << ex.what() << std::endl;
+        }
+    }
+};
 class solution {
     public:
         static int getlca(std::wstring s1,std::wstring s2)//计算两字符串最长公共子序列长度
@@ -96,5 +117,7 @@ int main(int argc, char* argv[]) {
     }
     int Lcs=solution::getlca(orig_file,plag_file);
     // std::wcout << Lcs << std::endl;
+    double ans=(double)Lcs/double(orig_file.length())*100;
+    FileWriter::writeFile(argv[3],ans);
     return 0;
 }
