@@ -3,18 +3,15 @@
 #include <string>
 #include <vector>
 #include <stdio.h>
-#include<iostream>
 #include <string.h>
-#include <errno.h>
-#include <stdio.h>
 #include <wchar.h>
 #include <locale.h>
 #include <fcntl.h>
 #include <io.h>
-#include <windows.h>
-#include<bits/stdc++.h>
+#include<stdc++.h>
+import std;
 #define wstringset setlocale(LC_ALL, "zh-CN.UTF-8"),_setmode(_fileno(stdout), _O_U16TEXT),_setmode(_fileno(stderr), _O_U16TEXT);
-namespace fs=std::filesystem;
+namespace fs = std::filesystem;
 class ChineseFileReader {
 public:
     static std::wstring readChineseFile(const char* filePath) {
@@ -27,7 +24,7 @@ public:
 
         // 使用Windows API读取文件
         HANDLE hFile = CreateFileW(widePath, GENERIC_READ, FILE_SHARE_READ,
-                                  NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+            NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
         if (hFile == INVALID_HANDLE_VALUE) {
             return L"无法打开文件";
         }
@@ -65,8 +62,8 @@ private:
     }
 };
 class FileWriter {
-    public:
-    static void writeFile(const char* filePath,const double ans) {
+public:
+    static void writeFile(const char* filePath, const double ans) {
         std::string path = filePath;
         try {
             fs::create_directories(fs::path(path).parent_path());
@@ -75,49 +72,56 @@ class FileWriter {
                 std::cout << "文件打开失败！" << std::endl;
                 return;
             }
-            outFile<<std::setprecision(2)<<ans<<"%"<<std::endl;
+            outFile << std::setprecision(2) << ans << "%" << std::endl;
             outFile << std::defaultfloat;  // 恢复默认
             outFile.close();
 
-        } catch (const std::exception& ex) {
+        }
+        catch (const std::exception& ex) {
             std::cout << "错误: " << ex.what() << std::endl;
         }
     }
 };
 class solution {
-    public:
-        static int getlca(std::wstring s1,std::wstring s2)//计算两字符串最长公共子序列长度
+public:
+    static int getlcs(std::wstring s1, std::wstring s2)//计算两字符串最长公共子序列长度
+    {
+		if (s1.size() < s2.size())std::swap(s1, s2);//保证s1是较长的字符串
+        std::vector<int>first(s2.size()+1,0);
+        std::vector<int>last(s2.size() + 1, 0);
+        for (int i = 1; i <= s1.length(); i++)
         {
-            std::vector<std::vector<int>> dp(s1.length()+1, std::vector<int>(s2.length()+1, 0));//使用vector创建二维数组
-            for(int i=1;i<=s1.length();i++)
-                for(int j=1;j<=s2.length();j++)//dp过程
-               {
-                   if(s1[i-1]==s2[j-1]){
-                      dp[i][j]=dp[i-1][j-1]+1;
-                    }
-                   else if(dp[i-1][j] > dp[i][j-1])
-                       dp[i][j] = dp[i-1][j];
-                   else
-                       dp[i][j] = dp[i][j-1];
-               }
-            return dp[s1.length()][s2.length()];
+			first.swap(last);
+            for (int j = 1; j <= s2.length(); j++)//dp过程
+            {
+                if (s1[i - 1] == s2[j - 1]) {
+                    first[j] = first[j - 1] + 1;
+                }
+                else if (first[j-1] > last[j])
+                    first[j] = first[j - 1];
+                else
+                    first[j] = last[j];
+            }
         }
+        return first[s2.size()];
+    }
 };
 int main(int argc, char* argv[]) {
     wstringset
-    std::wstring pp=L"广东";//ceshi
-    if (argc!=4) {//检查命令行是否符合要求
-        std::wcout<<argc<<" "<<"error"<<std::endl;
+        //std::wstring pp = L"广东";//ceshi
+    if (argc != 4) {//检查命令行是否符合要求
+        std::wcout << argc << " " << "error" << std::endl;
         return -1;
     }
-    std::wstring orig_file=ChineseFileReader::readChineseFile(argv[1]);
-    std::wstring plag_file=ChineseFileReader::readChineseFile(argv[2]);
-    if (orig_file.length()==0||plag_file.length()==0) {
+    std::wstring orig_file = ChineseFileReader::readChineseFile(argv[1]);
+    std::wstring plag_file = ChineseFileReader::readChineseFile(argv[2]);
+    if (orig_file.length() == 0 || plag_file.length() == 0) {
         return -1;
     }
-    int Lcs=solution::getlca(orig_file,plag_file);
-    // std::wcout << Lcs << std::endl;
-    double ans=(double)Lcs/double(orig_file.length())*100;
-    FileWriter::writeFile(argv[3],ans);
+    int Lcs = solution::getlcs(orig_file, plag_file);
+    double ans = (double)Lcs / double(orig_file.length()) * 100;
+    std::wcout << std::fixed;
+    FileWriter::writeFile(argv[3], ans);
+	std::wcout << std::setprecision(2) << ans << "%" << std::endl;
     return 0;
 }
