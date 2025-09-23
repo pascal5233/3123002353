@@ -29,14 +29,14 @@ public:
             return L"无法打开文件";
         }
 
-        // 3. 获取文件大小
+        // 获取文件大小
         DWORD fileSize = GetFileSize(hFile, NULL);
         if (fileSize == INVALID_FILE_SIZE) {
             CloseHandle(hFile);
             return L"获取文件大小失败";
         }
 
-        // 4. 读取文件内容到缓冲区
+        // 读取文件内容到缓冲区
         std::vector<char> buffer(fileSize + 3);
         DWORD bytesRead;
         if (!ReadFile(hFile, buffer.data(), fileSize, &bytesRead, NULL)) {
@@ -45,7 +45,7 @@ public:
         }
         CloseHandle(hFile);
 
-        // 5. 检测编码并转换为宽字符串
+        // 检测编码并转换为宽字符串
         return convertToWideString(buffer.data(), fileSize);
     }
 
