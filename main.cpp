@@ -65,11 +65,11 @@ private:
 };
 class solution {
     public:
-        static int getlca(std::wstring s1,std::wstring s2)
+        static int getlca(std::wstring s1,std::wstring s2)//计算两字符串最长公共子序列长度
         {
-            std::vector<std::vector<int>> dp(s1.length()+1, std::vector<int>(s2.length()+1, 0));
+            std::vector<std::vector<int>> dp(s1.length()+1, std::vector<int>(s2.length()+1, 0));//使用vector创建二维数组
             for(int i=1;i<=s1.length();i++)
-                for(int j=1;j<=s2.length();j++)
+                for(int j=1;j<=s2.length();j++)//dp过程
                {
                    if(s1[i-1]==s2[j-1]){
                       dp[i][j]=dp[i-1][j-1]+1;
@@ -95,6 +95,6 @@ int main(int argc, char* argv[]) {
         return -1;
     }
     int Lcs=solution::getlca(orig_file,plag_file);
-    std::wcout << Lcs << std::endl;
+    // std::wcout << Lcs << std::endl;
     return 0;
 }
