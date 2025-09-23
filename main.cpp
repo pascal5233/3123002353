@@ -8,8 +8,8 @@
 #include <locale.h>
 #include <fcntl.h>
 #include <io.h>
-#include<stdc++.h>
-import std;
+#include<bits/stdc++.h>
+// import std;
 #define wstringset setlocale(LC_ALL, "zh-CN.UTF-8"),_setmode(_fileno(stdout), _O_U16TEXT),_setmode(_fileno(stderr), _O_U16TEXT);
 namespace fs = std::filesystem;
 class ChineseFileReader {
@@ -108,20 +108,19 @@ public:
 };
 int main(int argc, char* argv[]) {
     wstringset
-        //std::wstring pp = L"广东";//ceshi
     if (argc != 4) {//检查命令行是否符合要求
-        std::wcout << argc << " " << "error" << std::endl;
+        std::wcout << "error,"<<L"格式应为：论文原文的文件的绝对路径 抄袭版论文的文件的绝对路径 输出的答案文件的绝对路径" << std::endl;
         return -1;
     }
     std::wstring orig_file = ChineseFileReader::readChineseFile(argv[1]);
-    std::wstring plag_file = ChineseFileReader::readChineseFile(argv[2]);
+    std::wstring plag_file = ChineseFileReader::readChineseFile(argv[2]);//文件读入
     if (orig_file.length() == 0 || plag_file.length() == 0) {
         return -1;
     }
     int Lcs = solution::getlcs(orig_file, plag_file);
-    double ans = (double)Lcs / double(orig_file.length()) * 100;
-    std::wcout << std::fixed;
-    FileWriter::writeFile(argv[3], ans);
+    double ans = (double)Lcs / double(orig_file.length()) * 100;//计算重复率
+    std::wcout << std::fixed;//输出格式确定
+    FileWriter::writeFile(argv[3], ans);//写入文件
 	std::wcout << std::setprecision(2) << ans << "%" << std::endl;
     return 0;
 }
